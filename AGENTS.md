@@ -1,20 +1,41 @@
-# AGENTS.md — HoratioShaw (profile)
+# AGENTS.md — HoratioShaw（个人主页）
 
-GitHub profile repository: `README.md` (the profile page) plus one workflow, `.github/workflows/snake.yml`, which regenerates the contribution-snake SVGs every 24 h / on push and pushes them to the `output` branch — the README embeds them via `raw.githubusercontent.com/.../refs/heads/output/...` URLs.
+GitHub 个人主页仓库：`README.md` 就是主页，外加一个 workflow `.github/workflows/snake.yml`，每 24 h 或推送时重新生成贡献蛇 SVG，并推到 `output` 分支。README 用 `raw.githubusercontent.com/.../refs/heads/output/...` 形式的 URL 内嵌这些图片。
 
-## Commands
+## 命令
 
-| Purpose | Command |
+| 用途 | 命令 |
 | --- | --- |
-| Regenerate the snake SVGs | push to `main`, or run `snake.yml` via `workflow_dispatch` |
-| Local checks | none — no build, no tests; the workflow is the only automation |
+| 重新生成蛇形 SVG | 推送 `main`，或用 `workflow_dispatch` 手动运行 `snake.yml` |
+| 本地检查 | 无。仓库没有构建和测试，workflow 是唯一的自动化 |
 
-## Boundaries
+## 领域规则
 
-- Do not delete or force-push the `output` branch — it is the asset host the README hotlinks.
-- Keep the raw `refs/heads/output/...` URLs in `README.md` in sync with any workflow output rename.
-- Workflow changes follow `~/.config/opencode/docs/ci-best-practices.md` (SHA pins, `permissions: {}` + job-level grants, concurrency).
+### 资源托管
 
-## Definition of done
+- `output` 分支是 README 热链的图片宿主，不删除、不强推。
+- 重命名 workflow 产物时，同步改 `README.md` 里 `refs/heads/output/...` 形式的原始 URL。
 
-The workflow still parses (actionlint/zizmor clean) and `README.md`'s image URLs still resolve after any rename; nothing else exists here to test.
+## 按需阅读
+
+| 任务 | 读什么 |
+| --- | --- |
+| 改 workflow | `~/.config/opencode/docs/ci-best-practices.md` |
+| 全局规则 | `~/.config/opencode/AGENTS.md` |
+
+## 边界
+
+### 始终
+
+- workflow 变更遵循 `~/.config/opencode/docs/ci-best-practices.md`：SHA 固定、`permissions: {}` 加 job 级授权、并发组。
+- README 图片 URL 与 workflow 产物名保持一致。
+
+### 禁止
+
+- 删除或强推 `output` 分支。
+
+## 完成标准
+
+- actionlint 与 zizmor 对 workflow 无告警，文件仍能解析。
+- 改名后 `README.md` 的图片 URL 仍可解析。
+- 仓库里没有其他需要测试的内容。

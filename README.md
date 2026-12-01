@@ -1,4 +1,8 @@
-- 👋 Hi, I’m @HoratioShaw
+# HoratioShaw
+
+> Config files for my GitHub profile.
+
+你好，我是 @HoratioShaw。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HoratioShaw/HoratioShaw/refs/heads/output/github-contribution-grid-snake-dark.svg" />
